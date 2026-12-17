@@ -109,5 +109,6 @@ jobs:
             cd /opt/services/go-pokemon-viewer
             docker compose down
             docker compose up -d --pull=always
+            docker logout ghcr.io
           "
 
