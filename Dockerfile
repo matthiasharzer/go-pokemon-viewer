@@ -9,7 +9,7 @@ WORKDIR /app/ui
 RUN npm ci && \
 		npm run build
 
-FROM golang:1.27.4-alpine3.24 AS build-server
+FROM golang:1.27.5-alpine3.24 AS build-server
 
 ARG version=unknown
 
@@ -31,7 +31,7 @@ RUN module_path=$(go list -m) && \
 		-ldflags "-X ${module_path}/cmd/version.version=$version" \
 		.
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN addgroup -S app && adduser -S -G app app
 
